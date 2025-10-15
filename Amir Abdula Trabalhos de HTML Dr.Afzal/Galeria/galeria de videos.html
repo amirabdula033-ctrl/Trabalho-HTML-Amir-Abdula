@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeria Multimédia com Iframe Funcional</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      min-height: 100vh;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    header { 
+      text-align: left; 
+      margin-bottom: 3rem;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      animation: fadeInDown 1s ease-out;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(45deg, #1e3c72, #2a5298);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #666;
+      opacity: 0;
+      animation: fadeIn 1s ease-out 0.5s forwards;
+    }
+
+    .profile { 
+      display: flex; 
+      gap: 2rem; 
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .profile img { 
+      width: 150px; 
+      height: 150px; 
+      object-fit: cover; 
+      border-radius: 50%;
+      border: 5px solid #2a5298;
+      box-shadow: 0 10px 25px rgba(42, 82, 152, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .profile img:hover {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 15px 35px rgba(42, 82, 152, 0.5);
+    }
+
+    .media-block { 
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 2rem; 
+      margin: 2rem 0; 
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: slideUp 0.8s ease-out forwards;
+      border-left: 5px solid #2a5298;
+    }
+
+    .media-block:nth-child(2) { animation-delay: 0.2s; }
+    .media-block:nth-child(3) { animation-delay: 0.4s; }
+    .media-block:nth-child(4) { animation-delay: 0.6s; }
+    .media-block:nth-child(5) { animation-delay: 0.8s; }
+    .media-block:nth-child(6) { animation-delay: 1.0s; }
+    .media-block:nth-child(7) { animation-delay: 1.2s; }
+    .media-block:nth-child(8) { animation-delay: 1.4s; }
+
+    .media-block:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(42, 82, 152, 0.3);
+    }
+
+    .media-block h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #1e3c72;
+      position: relative;
+    }
+
+    .media-block h3:after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(45deg, #1e3c72, #2a5298);
+      border-radius: 2px;
+    }
+
+    figure { 
+      margin: 0; 
+      position: relative;
+    }
+
+    figcaption { 
+      font-size: 0.95rem; 
+      color: #666; 
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(42, 82, 152, 0.1);
+      border-radius: 10px;
+      border-left: 4px solid #2a5298;
+    }
+
+    audio, video { 
+      width: 100%; 
+      max-width: 640px; 
+      display: block; 
+      margin-top: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(42, 82, 152, 0.3);
+    }
+
+    video {
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    video:hover {
+      transform: scale(1.02);
+    }
+
+    .controls-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(30, 60, 114, 0.8);
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .video-container:hover .controls-overlay {
+      opacity: 1;
+    }
+
+    .play-btn {
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      pointer-events: all;
+    }
+
+    .audio-visualizer {
+      height: 60px;
+      background: linear-gradient(45deg, #1e3c72, #2a5298);
+      border-radius: 10px;
+      margin-top: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wave {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: wave 2s linear infinite;
+    }
+
+    .carousel-container {
+      position: relative;
+      max-width: 800px;
+      margin: 2rem auto;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(42, 82, 152, 0.3);
+    }
+
+    .carousel {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    .carousel-item {
+      min-width: 100%;
+      position: relative;
+    }
+
+    .carousel-item img,
+    .carousel-item video {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(30, 60, 114, 0.8);
+      color: white;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .carousel-nav:hover {
+      background: rgba(30, 60, 114, 1);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .carousel-prev {
+      left: 15px;
+    }
+
+    .carousel-next {
+      right: 15px;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(42, 82, 152, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background: #2a5298;
+      transform: scale(1.2);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .media-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(42, 82, 152, 0.2);
+      transition: transform 0.3s ease;
+      border-left: 4px solid #2a5298;
+    }
+
+    .media-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(42, 82, 152, 0.3);
+    }
+
+    .media-card img,
+    .media-card video {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .media-card-content {
+      padding: 1.5rem;
+    }
+
+    .media-card h4 {
+      color: #1e3c72;
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .media-card p {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(42, 82, 152, 0.3);
+      border-radius: 50%;
+      border-top-color: #2a5298;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.9);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 90%;
+      max-height: 90%;
+    }
+
+    .modal img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 35px;
+      color: #f1f1f1;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #2a5298;
+    }
+
+    /* Estilos para o iframe */
+    .iframe-container {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      margin: 1.5rem 0;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(42, 82, 152, 0.3);
+      background: #000;
+    }
+
+    .iframe-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 15px;
+    }
+
+    .iframe-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(45deg, #1e3c72, #2a5298);
+    }
+
+    .iframe-content h4 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .iframe-content p {
+      margin-bottom: 1.5rem;
+      max-width: 600px;
+    }
+
+    .iframe-controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .iframe-btn {
+      background: linear-gradient(45deg, #1e3c72, #2a5298);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      box-shadow: 0 4px 10px rgba(42, 82, 152, 0.3);
+    }
+
+    .iframe-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(42, 82, 152, 0.4);
+    }
+
+    .iframe-btn.active {
+      background: linear-gradient(45deg, #2a5298, #1e3c72);
+      box-shadow: 0 0 0 2px white, 0 4px 10px rgba(42, 82, 152, 0.5);
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes wave {
+      to { left: 100%; }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 768px) {
+      .profile {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      header h1 {
+        font-size: 2rem;
+      }
+      
+      .media-block {
+        padding: 1.5rem;
+      }
+
+      .media-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .carousel-nav {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+      }
+      
+      .iframe-container {
+        height: 300px;
+      }
+      
+      .iframe-controls {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Galeria Multimédia Completa</h1>
+      <p>Uma galeria completa com imagens, áudios, vídeos e conteúdo interativo. Explore nossa coleção multimédia!</p>
+    </header>
+
+    <!-- a) imagem de perfil -->
+    <section class="media-block">
+      <div class="profile">
+        <figure>
+          <div style="width:150px; height:150px; background:linear-gradient(45deg, #1e3c72, #2a5298); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-size:3rem;">
+            👤
+          </div>
+          <figcaption>Foto de perfil: Amir, autor dos conteúdos.</figcaption>
+        </figure>
+        <div>
+          <h3>Perfil do Autor</h3>
+          <p>Esta imagem representa a pessoa responsável pelo projeto — usada como perfil. Clique na imagem para visualizar em tamanho completo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carrossel de Imagens -->
+    <section class="media-block">
+      <h3>Galeria de Imagens</h3>
+      <p>Navegue pela nossa coleção de imagens usando o carrossel interativo.</p>
+      <div class="carousel-container">
+        <div class="carousel" id="imageCarousel">
+          <div class="carousel-item">
+            <div style="width:100%; height:400px; background:linear-gradient(45deg, #1e3c72, #2a5298); display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; border-radius:15px;">
+              Imagem 1 - UFC
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div style="width:100%; height:400px; background:linear-gradient(45deg, #2a5298, #1e3c72); display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; border-radius:15px;">
+              Imagem 2 - Paisagem
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div style="width:100%; height:400px; background:linear-gradient(45deg, #1e3c72, #2a5298); display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; border-radius:15px;">
+              Imagem 3 - Abstrato
+            </div>
+          </div>
+        </div>
+        <button class="carousel-nav carousel-prev" onclick="prevSlide('imageCarousel')">❮</button>
+        <button class="carousel-nav carousel-next" onclick="nextSlide('imageCarousel')">❯</button>
+        <div class="carousel-dots" id="imageCarouselDots"></div>
+      </div>
+    </section>
+
+    <!-- b) bloco com música -->
+    <section class="media-block">
+      <h3>Biblioteca de Música</h3>
+      <p>Coleção de músicas e efeitos sonoros para seus projetos.</p>
+      <div style="background:#f0f0f0; padding:1rem; border-radius:10px; margin-top:1rem;">
+        <p style="color:#666; text-align:center;">Áudio simulado - Em um ambiente real, aqui estaria o player de áudio</p>
+      </div>
+      <div class="audio-visualizer" id="audioVisualizer">
+        <div class="wave"></div>
+      </div>
+    </section>
+
+    <!-- Carrossel de Vídeos -->
+    <section class="media-block">
+      <h3>Carrossel de Vídeos</h3>
+      <p>Assista aos nossos vídeos demonstrativos e tutoriais.</p>
+      <div class="carousel-container">
+        <div class="carousel" id="videoCarousel">
+          <div class="carousel-item">
+            <div style="width:100%; height:400px; background:linear-gradient(45deg, #1e3c72, #2a5298); display:flex; flex-direction:column; align-items:center; justify-content:center; color:white; font-size:1.5rem; border-radius:15px;">
+              <div style="font-size:4rem; margin-bottom:1rem;">🎬</div>
+              Vídeo 1 - Tutorial HTML
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div style="width:100%; height:400px; background:linear-gradient(45deg, #2a5298, #1e3c72); display:flex; flex-direction:column; align-items:center; justify-content:center; color:white; font-size:1.5rem; border-radius:15px;">
+              <div style="font-size:4rem; margin-bottom:1rem;">🎥</div>
+              Vídeo 2 - CSS Avançado
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div style="width:100%; height:400px; background:linear-gradient(45deg, #1e3c72, #2a5298); display:flex; flex-direction:column; align-items:center; justify-content:center; color:white; font-size:1.5rem; border-radius:15px;">
+              <div style="font-size:4rem; margin-bottom:1rem;">📹</div>
+              Vídeo 3 - JavaScript Interativo
+            </div>
+          </div>
+        </div>
+        <button class="carousel-nav carousel-prev" onclick="prevSlide('videoCarousel')">❮</button>
+        <button class="carousel-nav carousel-next" onclick="nextSlide('videoCarousel')">❯</button>
+        <div class="carousel-dots" id="videoCarouselDots"></div>
+      </div>
+    </section>
+
+    <!-- c) bloco com vídeo principal -->
+    <section class="media-block">
+      <h3>Vídeo de Demonstração Principal</h3>
+      <p>Vídeo principal com controles personalizados e opções de download.</p>
+      <figure>
+        <div class="video-container">
+          <div style="width:100%; max-width:640px; height:360px; background:linear-gradient(45deg, #1e3c72, #2a5298); display:flex; flex-direction:column; align-items:center; justify-content:center; color:white; font-size:1.5rem; border-radius:10px; margin-top:1rem; position:relative;">
+            <div style="font-size:5rem; margin-bottom:1rem;">📺</div>
+            Vídeo Principal - Demonstração
+            <div class="controls-overlay">
+              <div class="play-btn" onclick="toggleVideo()">▶</div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Vídeo explicativo: mostra como inserir multimédia em HTML5 e suas funcionalidades.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Novo bloco com iframe funcional -->
+    <section class="media-block">
+      <h3>Conteúdo Interativo</h3>
+      <p>Explore conteúdos interativos através do nosso player integrado.</p>
+      
+      <div class="iframe-container" id="iframeContainer">
+        <div class="iframe-content" id="iframeContent">
+          <h4>Conteúdo Interativo</h4>
+          <p>Selecione um dos conteúdos abaixo para visualizar informações interativas sobre diferentes tópicos.</p>
+          <div style="font-size:4rem; margin:1rem 0;">📊</div>
+          <p>Use os botões para navegar entre os diferentes conteúdos disponíveis.</p>
+        </div>
+      </div>
+      
+      <div class="iframe-controls">
+        <button class="iframe-btn active" onclick="changeIframeContent('html')">
+          HTML5
+        </button>
+        <button class="iframe-btn" onclick="changeIframeContent('css')">
+          CSS3
+        </button>
+        <button class="iframe-btn" onclick="changeIframeContent('js')">
+          JavaScript
+        </button>
+        <button class="iframe-btn" onclick="changeIframeContent('web')">
+          Web Design
+        </button>
+      </div>
+      
+      <figcaption>Conteúdo interativo: explore diferentes tópicos de desenvolvimento web usando os botões acima.</figcaption>
+    </section>
+
+    <!-- Grid de Mídia Adicional -->
+    <section class="media-block">
+      <h3>Coleção Adicional</h3>
+      <p>Mais conteúdos disponíveis para download e visualização.</p>
+      <div class="media-grid">
+        <div class="media-card">
+          <div style="width:100%; height:200px; background:linear-gradient(45deg, #1e3c72, #2a5298); display:flex; align-items:center; justify-content:center; color:white; font-size:3rem;">
+            📷
+          </div>
+          <div class="media-card-content">
+            <h4>Foto de Perfil Alternativa</h4>
+            <p>Versão alternativa da foto de perfil em alta resolução.</p>
+          </div>
+        </div>
+        
+        <div class="media-card">
+          <div style="width:100%; height:200px; background:linear-gradient(45deg, #2a5298, #1e3c72); display:flex; align-items:center; justify-content:center; color:white; font-size:3rem;">
+            🎬
+          </div>
+          <div class="media-card-content">
+            <h4>Tutorial Avançado</h4>
+            <p>Vídeo tutorial sobre técnicas avançadas de desenvolvimento.</p>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <div style="width:100%; height:200px; background:linear-gradient(45deg, #1e3c72, #2a5298); display:flex; align-items:center; justify-content:center; color:white; font-size:3rem;">
+            🖼️
+          </div>
+          <div class="media-card-content">
+            <h4>Imagem Promocional</h4>
+            <p>Material promocional para uso em redes sociais.</p>
+          </div>
+        </div>
+
+        <div class="media-card">
+          <div style="width:100%; height:200px; background:linear-gradient(45deg, #2a5298, #1e3c72); display:flex; align-items:center; justify-content:center; color:white; font-size:3rem;">
+            🎵
+          </div>
+          <div class="media-card-content">
+            <h4>Pack de Áudios</h4>
+            <p>Coleção completa de efeitos sonoros e músicas de fundo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal para imagem -->
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <span class="close">&times;</span>
+    <div class="modal-content">
+      <div style="width:100%; height:400px; background:linear-gradient(45deg, #1e3c72, #2a5298); display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; border-radius:10px;">
+        Imagem em Tamanho Completo
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Variáveis globais para carrosséis
+    let carouselPositions = {
+      imageCarousel: 0,
+      videoCarousel: 0
+    };
+
+    // Conteúdo para o iframe
+    const iframeContents = {
+      html: {
+        title: "HTML5 - Estrutura Semântica",
+        content: "HTML5 introduziu elementos semânticos como &lt;header&gt;, &lt;nav&gt;, &lt;section&gt;, &lt;article&gt; e &lt;footer&gt; que melhoram a acessibilidade e SEO.",
+        icon: "📄"
+      },
+      css: {
+        title: "CSS3 - Estilos Avançados",
+        content: "CSS3 trouxe recursos como flexbox, grid, animações, transformações e variáveis que revolucionaram o design web.",
+        icon: "🎨"
+      },
+      js: {
+        title: "JavaScript - Interatividade",
+        content: "JavaScript permite criar experiências interativas dinâmicas, manipular o DOM, fazer requisições AJAX e muito mais.",
+        icon: "⚡"
+      },
+      web: {
+        title: "Web Design Responsivo",
+        content: "Design responsivo adapta o layout a diferentes tamanhos de tela usando media queries, unidades flexíveis e imagens responsivas.",
+        icon: "📱"
+      }
+    };
+
+    // Função para abrir modal da imagem
+    function openModal(img) {
+      const modal = document.getElementById('imageModal');
+      modal.style.display = 'block';
+    }
+
+    // Função para fechar modal
+    function closeModal() {
+      document.getElementById('imageModal').style.display = 'none';
+    }
+
+    // Controle do vídeo
+    function toggleVideo() {
+      alert("Em um ambiente real, o vídeo seria reproduzido aqui!");
+    }
+
+    // Funções do carrossel
+    function initCarousel(carouselId) {
+      const carousel = document.getElementById(carouselId);
+      const items = carousel.querySelectorAll('.carousel-item');
+      const dotsContainer = document.getElementById(carouselId + 'Dots');
+      
+      // Criar dots
+      for (let i = 0; i < items.length; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot';
+        if (i === 0) dot.classList.add('active');
+        dot.onclick = () => goToSlide(carouselId, i);
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    function nextSlide(carouselId) {
+      const carousel = document.getElementById(carouselId);
+      const items = carousel.querySelectorAll('.carousel-item');
+      carouselPositions[carouselId] = (carouselPositions[carouselId] + 1) % items.length;
+      updateCarousel(carouselId);
+    }
+
+    function prevSlide(carouselId) {
+      const carousel = document.getElementById(carouselId);
+      const items = carousel.querySelectorAll('.carousel-item');
+      carouselPositions[carouselId] = (carouselPositions[carouselId] - 1 + items.length) % items.length;
+      updateCarousel(carouselId);
+    }
+
+    function goToSlide(carouselId, index) {
+      carouselPositions[carouselId] = index;
+      updateCarousel(carouselId);
+    }
+
+    function updateCarousel(carouselId) {
+      const carousel = document.getElementById(carouselId);
+      const dots = document.getElementById(carouselId + 'Dots').querySelectorAll('.dot');
+      
+      carousel.style.transform = `translateX(-${carouselPositions[carouselId] * 100}%)`;
+      
+      dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === carouselPositions[carouselId]);
+      });
+    }
+
+    // Função para alterar o conteúdo do iframe
+    function changeIframeContent(type) {
+      const content = iframeContents[type];
+      const iframeContent = document.getElementById('iframeContent');
+      
+      iframeContent.innerHTML = `
+        <h4>${content.title}</h4>
+        <p>${content.content}</p>
+        <div style="font-size:4rem; margin:1rem 0;">${content.icon}</div>
+        <p>Use os botões para navegar entre os diferentes conteúdos disponíveis.</p>
+      `;
+      
+      // Atualizar botões ativos
+      document.querySelectorAll('.iframe-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+
+    // Auto-play para carrosséis
+    function startAutoPlay(carouselId, interval = 5000) {
+      setInterval(() => {
+        nextSlide(carouselId);
+      }, interval);
+    }
+
+    // Efeitos do áudio
+    const audioVisualizer = document.getElementById('audioVisualizer');
+
+    // Animação de scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+        }
+      });
+    }, observerOptions);
+
+    // Observar todos os blocos de mídia
+    document.querySelectorAll('.media-block').forEach(block => {
+      observer.observe(block);
+    });
+
+    // Controle de teclado
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    // Inicialização
+    window.addEventListener('load', function() {
+      // Inicializar carrosséis
+      initCarousel('imageCarousel');
+      initCarousel('videoCarousel');
+      
+      // Iniciar auto-play
+      startAutoPlay('imageCarousel', 6000);
+      startAutoPlay('videoCarousel', 8000);
+      
+      // Adicionar classe de carregamento completo
+      document.body.classList.add('loaded');
+      
+      // Log de inicialização
+      console.log('🎬 Galeria Multimédia carregada com sucesso!');
+      console.log('✨ Funcionalidades ativas:');
+      console.log('  - Modal de imagem');
+      console.log('  - Controles de vídeo personalizados');
+      console.log('  - Visualizador de áudio');
+      console.log('  - Carrosséis interativos');
+      console.log('  - Animações e efeitos');
+      console.log('  - Controles de teclado');
+      console.log('  - Tema azul aplicado');
+      console.log('  - Iframe funcional com conteúdo interativo');
+    });
+  </script>
+</body>
+</html>

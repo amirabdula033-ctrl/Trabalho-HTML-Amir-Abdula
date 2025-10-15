@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercícios de Formulários HTML Formador Armindo</title>
+    
+</head>
+<body>
+    <div class="container">
+        <h1>Exercícios de Formulários HTML Formador Armindo</h1>
+
+        <!-- Exercício 1 -->
+        <div class="exercise">
+            <h2>Exercício 1: Tipos de Input</h2>
+            <form action="#" method="POST">
+                <label for="ex1-text">Texto:</label>
+                <input type="text" id="ex1-text" name="text" placeholder="Seu nome">
+                
+                <label for="ex1-email">Email:</label>
+                <input type="email" id="ex1-email" name="email" required>
+                
+                <label for="ex1-password">Password:</label>
+                <input type="password" id="ex1-password" name="password">
+                
+                <label for="ex1-date">Data:</label>
+                <input type="date" id="ex1-date" name="date">
+                
+                <label for="ex1-file">Arquivo:</label>
+                <input type="file" id="ex1-file" name="file" accept=".pdf">
+            </form>
+        </div>
+
+        <!-- Exercício 2 -->
+        <div class="exercise">
+            <h2>Exercício 2: Formulário Simples</h2>
+            <form action="#" method="POST">
+                <label for="ex2-nome">Nome Completo:</label>
+                <input type="text" id="ex2-nome" name="nome" required>
+                
+                <label for="ex2-email">E-mail:</label>
+                <input type="email" id="ex2-email" name="email" required>
+                
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+
+        <!-- Exercício 3 -->
+        <div class="exercise">
+            <h2>Exercício 3: Formulário de Login</h2>
+            <form action="#" method="POST">
+                <label for="ex3-usuario">Usuário:</label>
+                <input type="text" id="ex3-usuario" name="usuario" required>
+                
+                <label for="ex3-senha">Senha:</label>
+                <input type="password" id="ex3-senha" name="senha" required>
+                
+                <button type="submit">Login</button>
+            </form>
+        </div>
+
+        <!-- Exercício 4 -->
+        <div class="exercise">
+            <h2>Exercício 4: Inscrição em Evento</h2>
+            <form action="#" method="POST">
+                <label for="ex4-nome">Nome:</label>
+                <input type="text" id="ex4-nome" name="nome" required>
+                
+                <label for="ex4-email">E-mail:</label>
+                <input type="email" id="ex4-email" name="email" required>
+                
+                <label for="ex4-telefone">Telefone:</label>
+                <input type="tel" id="ex4-telefone" name="telefone">
+                
+                <label for="ex4-workshop">Workshop:</label>
+                <select id="ex4-workshop" name="workshop">
+                    <option value="web">Web Design</option>
+                    <option value="js">JavaScript</option>
+                </select>
+                
+                <label style="margin-top: 15px;">
+                    <input type="checkbox" name="termos" required> Aceito os termos
+                </label>
+                
+                <button type="submit">Inscrever</button>
+            </form>
+        </div>
+
+        <!-- Exercício 5 -->
+        <div class="exercise">
+            <h2>Exercício 5: Candidatura a Emprego</h2>
+            <form action="#" method="POST" enctype="multipart/form-data">
+                <label for="ex5-nome">Nome:</label>
+                <input type="text" id="ex5-nome" name="nome" required>
+                
+                <label for="ex5-email">E-mail:</label>
+                <input type="email" id="ex5-email" name="email" required>
+                
+                <label for="ex5-experiencia">Anos de Experiência:</label>
+                <input type="number" id="ex5-experiencia" name="experiencia" min="0">
+                
+                <label for="ex5-formacao">Formação:</label>
+                <input type="text" id="ex5-formacao" name="formacao">
+                
+                <label for="ex5-contacto">Contacto:</label>
+                <input type="tel" id="ex5-contacto" name="contacto">
+                
+                <label for="ex5-hora">Hora de Cadastro:</label>
+                <input type="time" id="ex5-hora" name="hora">
+                
+                <label for="ex5-curriculo">Currículo:</label>
+                <input type="file" id="ex5-curriculo" name="curriculo" accept=".pdf,.doc,.docx">
+                
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+
+        <!-- Exercício 6 -->
+        <div class="exercise">
+            <h2>Exercício 6: Cadastro de Estudante</h2>
+            <form>
+                <fieldset>
+                    <legend>Dados Pessoais</legend>
+                    <label for="ex6-nome">Nome:</label>
+                    <input type="text" id="ex6-nome" name="nome" required>
+                    
+                    <label>Sexo:</label>
+                    <label><input type="radio" name="sexo" value="M"> Masculino</label>
+                    <label><input type="radio" name="sexo" value="F"> Feminino</label>
+                    
+                    <label for="ex6-email">E-mail:</label>
+                    <input type="email" id="ex6-email" name="email" required>
+                    
+                    <label for="ex6-hobbies">Hobbies:</label>
+                    <textarea id="ex6-hobbies" name="hobbies"></textarea>
+                    
+                    <label for="ex6-curso">Curso:</label>
+                    <select id="ex6-curso" name="curso">
+                        <option value="info">Informática</option>
+                        <option value="redes">Redes</option>
+                    </select>
+                    
+                    <label for="ex6-profissao">Profissão:</label>
+                    <input type="text" id="ex6-profissao" name="profissao">
+                    
+                    <label for="ex6-nascimento">Data de Nascimento:</label>
+                    <input type="date" id="ex6-nascimento" name="nascimento">
+                    
+                    <label for="ex6-contacto">Contacto:</label>
+                    <input type="tel" id="ex6-contacto" name="contacto">
+                    
+                    <label for="ex6-horaCadastro">Hora de Cadastro:</label>
+                    <input type="time" id="ex6-horaCadastro" name="horaCadastro">
+                    
+                    <label for="ex6-residencia">Residência:</label>
+                    <textarea id="ex6-residencia" name="residencia"></textarea>
+                    
+                    <label style="margin-top: 15px;">
+                        <input type="checkbox" name="termos" required> Aceito os termos
+                    </label>
+                    
+                    <label for="ex6-mensagem">Mensagem:</label>
+                    <textarea id="ex6-mensagem" name="mensagem"></textarea>
+                </fieldset>
+                
+                <button type="submit">Enviar</button>
+                <button type="reset">Limpar</button>
+            </form>
+        </div>
+
+        <!-- Exercício 7 -->
+        <div class="exercise">
+            <h2>Exercício 7: Cadastro de Medicamentos</h2>
+            <form >
+                <label for="ex7-medicamento">Nome do Medicamento:</label>
+                <input type="text" id="ex7-medicamento" name="medicamento" required>
+                
+                <label for="ex7-categoria">Categoria:</label>
+                <select id="ex7-categoria" name="categoria">
+                    <option value="analgesico">Analgésico</option>
+                    <option value="antibiotico">Antibiótico</option>
+                </select>
+                
+                <label for="ex7-validade">Validade:</label>
+                <input type="date" id="ex7-validade" name="validade">
+                
+                <label for="ex7-quantidade">Quantidade:</label>
+                <input type="number" id="ex7-quantidade" name="quantidade" min="0">
+                
+                <label for="ex7-fornecedor">Fornecedor:</label>
+                <input type="text" id="ex7-fornecedor" name="fornecedor">
+                
+                <button type="submit">Cadastrar</button>
+                <button type="reset">Cancelar</button>
+            </form>
+        </div>
+
+        <!-- Exercício 8 -->
+        <div class="exercise">
+            <h2>Exercício 8: Cadastro Validado com HTML5</h2>
+            <form action="#" method="POST">
+                <label for="ex8-nome">Nome:</label>
+                <input type="text" id="ex8-nome" name="nome" pattern="[A-Za-z ]+" title="Apenas letras" required>
+                
+                <label for="ex8-email">E-mail:</label>
+                <input type="email" id="ex8-email" name="email" required>
+                
+                <label for="ex8-senha">Senha:</label>
+                <input type="password" id="ex8-senha" name="senha" minlength="6" maxlength="20" required>
+                
+                <label for="ex8-confirmar">Confirmação de Senha:</label>
+                <input type="password" id="ex8-confirmar" name="confirmar" required>
+                
+                <button type="submit">Cadastrar</button>
+            </form>
+        </div>
+
+        <!-- Exercício 9 -->
+        <div class="exercise">
+            <h2>Exercício 9: Formulário de Pagamento</h2>
+            <form action="#" method="POST">
+                <label for="ex9-cartao">Nome do Cartão:</label>
+                <input type="text" id="ex9-cartao" name="cartao" placeholder="Emir Abdullah" required>
+                
+                <label for="ex9-numero">Número do Cartão:</label>
+                <input type="text" id="ex9-numero" name="numero" pattern="[0-9]{16}" placeholder="12345678123222" required>
+                
+                <label for="ex9-validade">Validade:</label>
+                <input type="month" id="ex9-validade" name="validade" required>
+                
+                <label for="ex9-cvv">CVV:</label>
+                <input type="text" id="ex9-cvv" name="cvv" pattern="[0-9]{3}" placeholder="123" required>
+                
+                <button type="submit">Pagar</button>
+            </form>
+        </div>
+
+        <!-- Exercício 10 -->
+        <div class="exercise">
+            <h2>Exercício 10: Formulário Multi-etapas</h2>
+            <form action="#" method="POST">
+                <fieldset id="etapa1">
+                    <legend>Dados Pessoais</legend>
+                    <label for="ex10-nome">Nome:</label>
+                    <input type="text" id="ex10-nome" name="nome" required>
+                    <button type="button" onclick="mostrarEtapa(2)">Próximo</button>
+                </fieldset>
+
+                <fieldset id="etapa2" style="display:none;">
+                    <legend>Contacto</legend>
+                    <label for="ex10-email">E-mail:</label>
+                    <input type="email" id="ex10-email" name="email" required>
+                    <button type="button" onclick="mostrarEtapa(1)">Voltar</button>
+                    <button type="button" onclick="mostrarEtapa(3)">Próximo</button>
+                </fieldset>
+
+                <fieldset id="etapa3" style="display:none;">
+                    <legend>Confirmação</legend>
+                    <p>Confirme seus dados.</p>
+                    <button type="button" onclick="mostrarEtapa(2)">Voltar</button>
+                    <button type="submit">Enviar</button>
+                </fieldset>
+            </form>
+
+            <script>
+                function mostrarEtapa(etapa) {
+                    document.querySelectorAll('fieldset').forEach((el, i) => {
+                        el.style.display = i + 1 === etapa ? 'block' : 'none';
+                    });
+                }
+            </script>
+        </div>
+
+        <!-- Exercício 11 -->
+        <div class="exercise">
+            <h2>Exercício 11: Formulário Responsivo</h2>
+            <form action="#" method="POST">
+                <label for="ex11-nome">Nome:</label>
+                <input type="text" id="ex11-nome" name="nome" required>
+
+                <label for="ex11-email">E-mail:</label>
+                <input type="email" id="ex11-email" name="email" required>
+
+                <label for="ex11-telefone">Telefone:</label>
+                <input type="tel" id="ex11-telefone" name="telefone" required>
+
+                <label for="ex11-nascimento">Data de Nascimento:</label>
+                <input type="date" id="ex11-nascimento" name="nascimento" required>
+
+                <label for="ex11-endereco">Endereço:</label>
+                <textarea id="ex11-endereco" name="endereco" required></textarea>
+
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+
+        <!-- Exercício 12 -->
+        <div class="exercise">
+            <h2>Exercício 12: Cadastro de Professor</h2>
+            <form action="#" method="POST" enctype="multipart/form-data">
+                <label for="ex12-nome">Nome:</label>
+                <input type="text" id="ex12-nome" name="nome" required>
+
+                <label for="ex12-email">E-mail:</label>
+                <input type="email" id="ex12-email" name="email" required>
+
+                <label for="ex12-disciplina">Disciplina:</label>
+                <input type="text" id="ex12-disciplina" name="disciplina" required>
+
+                <label for="ex12-foto">Foto de Perfil:</label>
+                <input type="file" id="ex12-foto" name="foto" accept="image/*" required>
+
+                <button type="submit">Cadastrar</button>
+            </form>
+        </div>
+
+        <!-- Exercício 13 -->
+        <div class="exercise">
+            <h2>Exercício 13: Pesquisa de Opinião</h2>
+            <form action="#" method="POST">
+                <label for="ex13-curso">Curso:</label>
+                <select id="ex13-curso" name="curso">
+                    <option value="html">HTML</option>
+                    <option value="css">CSS</option>
+                    <option value="js">JavaScript</option>
+                </select>
+
+                <label>Avaliação:</label>
+                <label><input type="radio" name="avaliacao" value="1"> 1 Estrela</label>
+                <label><input type="radio" name="avaliacao" value="2"> 2 Estrelas</label>
+                <label><input type="radio" name="avaliacao" value="3"> 3 Estrelas</label>
+                <label><input type="radio" name="avaliacao" value="4"> 4 Estrelas</label>
+                <label><input type="radio" name="avaliacao" value="5"> 5 Estrelas</label>
+
+                <label>Gostos:</label>
+                <label><input type="checkbox" name="gostos" value="Música"> Música</label>
+                <label><input type="checkbox" name="gostos" value="Desporto"> Desporto</label>
+                <label><input type="checkbox" name="gostos" value="Tecnologia"> Tecnologia</label>
+
+                <label for="ex13-comentario">Comentário:</label>
+                <textarea id="ex13-comentario" name="comentario"></textarea>
+
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
